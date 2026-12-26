@@ -196,8 +196,8 @@
         <span id="mobile-app-title" class="font-display font-bold text-lg text-slate-900 dark:text-white">ממוקד</span>
       </div>
       <div class="flex items-center gap-1.5">
-        <button onclick="navigateTo('whatsapp')" class="px-2.5 py-1.5 rounded-lg bg-wa-50 dark:bg-wa-600/20 text-wa-700 dark:text-green-400 text-xs font-semibold flex items-center gap-1">
-          <span>💬</span><span>וואצפ</span>
+        <button onclick="navigateTo('docs')" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-xs font-semibold flex items-center gap-1">
+          <span>📄</span><span>דוקס</span>
         </button>
         <button onclick="toggleAIDrawer(true)" class="px-2.5 py-1.5 rounded-lg bg-accent text-white text-xs font-semibold">✨ AI</button>
         <button onclick="toggleTheme()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800" title="ערכת נושא">
@@ -226,6 +226,9 @@
           <span id="topbar-date-label"></span>
         </div>
         <div class="flex items-center gap-2">
+          <button onclick="navigateTo('docs')" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 text-xs font-semibold flex items-center gap-1.5 transition">
+            <span>📄</span><span>מסמכים (Docs)</span>
+          </button>
           <button onclick="navigateTo('whatsapp')" class="px-3 py-1.5 rounded-xl bg-wa-50 dark:bg-wa-600/20 text-wa-700 dark:text-green-400 hover:bg-wa-100 text-xs font-semibold flex items-center gap-1.5 transition">
             <span>💬</span><span>ייבוא מוואצפ</span>
           </button>
@@ -329,9 +332,8 @@
     <div class="px-3 py-2 flex gap-1.5 overflow-x-auto border-b border-slate-100 dark:border-slate-800 shrink-0">
       <button onclick="sendQuickAIPrompt('הפוך את האתר לסגול במצב כהה')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 hover:opacity-80">🎨 סגול + כהה</button>
       <button onclick="sendQuickAIPrompt('הגדל את הטקסט')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 hover:opacity-80">🔍 הגדל טקסט</button>
-      <button onclick="sendQuickAIPrompt('הוסף ווידג׳ט ציטוט')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-wa-50 dark:bg-wa-600/20 text-wa-700 dark:text-green-400 hover:opacity-80">✨ ווידג׳ט ציטוט</button>
+      <button onclick="sendQuickAIPrompt('פתח מסמכים')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 hover:opacity-80">📄 פתח דוקס</button>
       <button onclick="sendQuickAIPrompt('הוסף משימה ללמוד מתמטיקה למחר')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 hover:opacity-80">＋ משימה למחר</button>
-      <button onclick="sendQuickAIPrompt('שנה יעד יומי ל-120 דקות')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-slate-100 dark:bg-slate-800 hover:opacity-80">🎯 יעד 120 דק׳</button>
       <button onclick="sendQuickAIPrompt('פתח וואצפ')" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] bg-wa-50 dark:bg-wa-600/20 text-wa-700 dark:text-green-400 hover:opacity-80">💬 פתח וואצפ</button>
     </div>
 
@@ -340,7 +342,7 @@
 
     <!-- Chat Input -->
     <form onsubmit="handleAIChatSubmit(event)" class="p-3 border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-end gap-2">
-      <textarea id="ai-chat-input" rows="2" placeholder="כתוב בקשה בעברית (למשל: הפוך לכחול, הוסף משימה, הגדל טקסט)..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault(); handleAIChatSubmit(event);}" class="flex-1 px-3.5 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
+      <textarea id="ai-chat-input" rows="2" placeholder="כתוב בקשה בעברית (למשל: הפוך לכחול, פתח דוקס, הוסף משימה)..." onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault(); handleAIChatSubmit(event);}" class="flex-1 px-3.5 py-2 rounded-xl text-sm border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"></textarea>
       <button id="ai-send-btn" type="submit" class="px-4 py-2.5 rounded-xl bg-accent hover:opacity-95 text-white text-sm font-semibold shrink-0 transition">שלח</button>
     </form>
   </aside>
@@ -371,7 +373,7 @@
         </div>
       </div>
       <div class="px-4 py-2 border-b border-slate-800 flex items-center gap-3 bg-slate-950/60">
-        <input id="code-search-input" type="text" oninput="searchInsideCodeViewer()" placeholder="חפש בקוד (למשל: whatsapp, pomodoro, gemini)..." class="flex-1 px-3 py-1.5 rounded-lg text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:ring-1 focus:ring-indigo-500" />
+        <input id="code-search-input" type="text" oninput="searchInsideCodeViewer()" placeholder="חפש בקוד (למשל: docs, whatsapp, pomodoro)..." class="flex-1 px-3 py-1.5 rounded-lg text-xs bg-slate-800 border border-slate-700 text-white focus:outline-none focus:ring-1 focus:ring-indigo-500" />
         <span id="code-search-count" class="text-xs text-slate-400 shrink-0"></span>
       </div>
       <div id="code-viewer-content" class="flex-1 overflow-auto font-mono text-xs leading-5 py-3 code-nowrap" dir="ltr"></div>
@@ -387,7 +389,7 @@
     // =========================================================================
     // 1. CONSTANTS, STORAGE & SAFE HELPERS
     // =========================================================================
-    const STORAGE_KEY = 'memokad_study_hub_v4';
+    const STORAGE_KEY = 'memokad_study_hub_v5';
     const API_KEY_STORAGE = 'memokad_api_key';
     const ACTIVE_MODEL_STORAGE = 'memokad_active_model';
     const FALLBACK_MODELS = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-2.0-flash'];
@@ -455,7 +457,6 @@
         .replace(/javascript\s*:/gi, '')
         .replace(/<\/style/gi, '');
     }
-    // Critical Fix: Strip whitespace, quotes, and invisible RTL/LTR control characters without restricting prefix!
     function cleanApiKey(raw = '') {
       return String(raw || '').replace(/[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069"']/g, '').trim();
     }
@@ -506,10 +507,13 @@
         aiChat: [
           {
             role: 'model',
-            text: 'היי! אני עוזר ממוקד AI ✨\nאני עובד גם ב-Gemini (כולל תמיכה במפתחות AIza ו-AQ.) וגם במצב מקומי מהיר בעברית ללא צורך במפתח.\nנסה לכתוב: "הפוך את האתר לסגול במצב כהה", "הגדל את הטקסט", "הוסף משימה ללמוד מתמטיקה למחר", או "פתח וואצפ".'
+            text: 'היי! אני עוזר ממוקד AI ✨\nהוספתי כעת עמוד **מסמכים (Docs)** חדש שבו אפשר לכתוב חופשי ללא הגבלה עם שמירה אוטומטית לפני ואחרי כל יציאה מהדף!\nנסה לכתוב לי: "פתח דוקס", "הפוך את האתר לסגול", או "הוסף משימה".'
           }
         ],
         subjects: [...DEFAULT_SUBJECTS],
+        userDocs: [
+          { id: uid('doc'), title: 'המסמך האישי שלי', content: 'ברוך הבא למסמכים שלך! כאן תוכל לכתוב לעצמך מחשבות, סיכומים, רעיונות או תזכורות.\nהטקסט נשמר אוטומטית בזמן אמת, וכן נשמר אוטומטית מיד לפני ואחרי כל מעבר בין עמודים באפליקציה.', updatedAt: getTodayISO() }
+        ],
         tasks: [
           { id: uid('task'), title: 'לפתור תרגילים 1–10 במשוואות ריבועיות', subjectId: 'math', dueDate: addDaysISO(1), dueTime: '18:00', priority: 'high', source: 'ידני', completed: false, completedAt: null },
           { id: uid('task'), title: 'לקרוא פרק 4 ולהכין סיכום קצר באנגלית', subjectId: 'english', dueDate: addDaysISO(2), dueTime: '20:00', priority: 'medium', source: 'וואצפ', completed: false, completedAt: null },
@@ -544,7 +548,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('memokad_study_hub_v3') || localStorage.getItem('memokad_study_hub_v2');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('memokad_study_hub_v4') || localStorage.getItem('memokad_study_hub_v3');
         const seed = createSeedData();
         if (!raw) { localStorage.setItem(STORAGE_KEY, JSON.stringify(seed)); return seed; }
         const parsed = JSON.parse(raw);
@@ -555,6 +559,7 @@
           aiHistory: Array.isArray(parsed.aiHistory) ? parsed.aiHistory : [],
           aiWidgets: Array.isArray(parsed.aiWidgets) ? parsed.aiWidgets : seed.aiWidgets,
           aiChat: Array.isArray(parsed.aiChat) ? parsed.aiChat : seed.aiChat,
+          userDocs: Array.isArray(parsed.userDocs) ? parsed.userDocs : seed.userDocs,
           timetable: Array.isArray(parsed.timetable) ? parsed.timetable : seed.timetable,
           firedReminders: parsed.firedReminders || {}
         };
@@ -565,6 +570,8 @@
 
     let state = loadState();
     let currentView = 'dashboard';
+    let activeDocId = null;
+    let autoSaveTimer = null;
 
     function saveState() {
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
@@ -576,6 +583,7 @@
     // =========================================================================
     const NAV_ITEMS = [
       { id: 'dashboard', label: 'לוח בקרה', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />` },
+      { id: 'docs', label: 'מסמכים ודוקס (Docs)', badge: 'חדש', badgeClass: 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />` },
       { id: 'whatsapp', label: 'חיבור לוואצפ', badge: 'ש״ב', badgeClass: 'bg-wa-100 text-wa-700 dark:bg-wa-600/25 dark:text-green-400', iconClass: 'text-wa-600 dark:text-green-400', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />` },
       { id: 'timetable', label: 'מערכת שעות', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h16M4 18h16" />` },
       { id: 'tasks', label: 'משימות ושיעורי בית', icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />` },
@@ -617,11 +625,20 @@
     }
 
     function navigateTo(view) {
+      // שמירה אוטומטית לפני יציאה מהדף הנוכחי (למשל שמירת דוקס)
+      if (currentView === 'docs') {
+        saveCurrentDoc(false);
+        showToast('נשמר אוטומטית לפני יציאה מהדף 💾');
+      }
+
       currentView = view;
       renderNavigation();
       updateMiniTimerBar();
       renderView();
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // שמירה אוטומטית מיד לאחר הכניסה לעמוד החדש
+      saveState();
     }
 
     // =========================================================================
@@ -771,7 +788,7 @@
     // 4. FIXED GEMINI API CLIENT (Dynamic Model Discovery + Dual Auth + Diagnostics)
     // =========================================================================
     let aiState = {
-      status: 'local', // 'connected' | 'local' | 'error'
+      status: 'local',
       activeModel: localStorage.getItem(ACTIVE_MODEL_STORAGE) || FALLBACK_MODELS[0],
       availableModels: [...FALLBACK_MODELS],
       lastDiagnostics: null
@@ -932,7 +949,6 @@
             .map(m => String(m.name || '').replace(/^models\//, ''))
             .filter(n => n && !/embedding|tts|imagen|veo|aqa/i.test(n));
           if (list.length) {
-            // Prefer latest flash model
             const preferred = list.find(n => /gemini-2\.5-flash$/i.test(n)) ||
                               list.find(n => /flash/i.test(n)) ||
                               list[0];
@@ -992,12 +1008,10 @@
       if (btn) { btn.disabled = true; btn.textContent = '⏳ בודק...'; }
 
       try {
-        // Step 1: Discover models dynamically
         const disc = await discoverModels(effectiveKey);
         aiState.availableModels = disc.models;
         const candidates = disc.ok ? [disc.preferred, ...disc.models.filter(m => m !== disc.preferred).slice(0, 2)] : [...FALLBACK_MODELS];
 
-        // Step 2: Ping models trying Header then Query auth
         let lastDiag = null;
         for (const model of candidates) {
           for (const mode of ['header', 'query']) {
@@ -1185,11 +1199,9 @@
         replies.push(`הוספתי משימה: "${desc}"`);
       }
 
-      if (/(הוסף|שים).*(ווידג׳ט|ווידגט|כרטיס).*ציטוט/i.test(t)) { actions.push({ type: 'addWidget', widgetType: 'quote', title: 'השראה להיום', content: QUOTES[Math.floor(Math.random()*QUOTES.length)] }); replies.push('הוספתי ווידג׳ט ציטוט'); }
-      else if (/(הסר|מחק).*(ווידג׳ט|ווידגט).*ציטוט/i.test(t)) { actions.push({ type: 'removeWidget', widgetType: 'quote' }); replies.push('הסרתי את ווידג׳ט הציטוט'); }
-
       if (/פתח|עבור ל/.test(t)) {
-        if (/וואצפ/.test(t)) { actions.push({ type: 'navigateTo', page: 'whatsapp' }); replies.push('פותח וואצפ'); }
+        if (/מסמכ|דוקס|כתיב/.test(t)) { actions.push({ type: 'navigateTo', page: 'docs' }); replies.push('פותח מסמכים ודוקס'); }
+        else if (/וואצפ/.test(t)) { actions.push({ type: 'navigateTo', page: 'whatsapp' }); replies.push('פותח וואצפ'); }
         else if (/עזרה|קוד/.test(t)) { actions.push({ type: 'navigateTo', page: 'help' }); replies.push('פותח עזרה וקוד מלא'); }
         else if (/פומודורו|טיימר/.test(t)) { actions.push({ type: 'navigateTo', page: 'pomodoro' }); replies.push('פותח פומודורו'); }
         else if (/מערכת/.test(t)) { actions.push({ type: 'navigateTo', page: 'timetable' }); replies.push('פותח מערכת שעות'); }
@@ -1199,7 +1211,7 @@
       }
 
       if (!actions.length) {
-        return { reply: 'אני במצב מקומי חכם. נסה לכתוב: "הפוך את האתר לסגול במצב כהה", "הגדל את הטקסט", "הוסף משימה ללמוד מתמטיקה למחר", "שנה יעד יומי ל-120 דקות", או "פתח וואצפ". (לשיחה חופשית מלאה הזן מפתח Gemini בלחצן גלגל השיניים למעלה).', actions: [] };
+        return { reply: 'אני במצב מקומי חכם. נסה לכתוב: "פתח דוקס", "הפוך את האתר לסגול במצב כהה", "הגדל את הטקסט", "הוסף משימה ללמוד מתמטיקה למחר", או "פתח וואצפ".', actions: [] };
       }
       return { reply: `בוצע! ✅\n${replies.map(r => '• ' + r).join('\n')}`, actions };
     }
@@ -1354,6 +1366,7 @@
       const el = document.getElementById('app-view');
       switch (currentView) {
         case 'dashboard': el.innerHTML = renderDashboardView(); break;
+        case 'docs': el.innerHTML = renderDocsView(); break;
         case 'whatsapp': el.innerHTML = renderWhatsAppView(); break;
         case 'timetable': el.innerHTML = renderTimetableView(); break;
         case 'tasks': el.innerHTML = renderTasksView(); break;
@@ -1387,21 +1400,21 @@
               <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">הכול מוכן ללמידה ממוקדת היום • ${formatDateHe(today)}</p>
             </div>
             <div class="flex flex-wrap gap-2">
+              <button onclick="navigateTo('docs')" class="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-sm font-semibold shadow-xs transition">📄 מסמכים (Docs)</button>
               <button onclick="navigateTo('whatsapp')" class="px-3.5 py-2 rounded-xl bg-wa-600 hover:bg-wa-700 text-white text-sm font-semibold shadow-sm transition">💬 ייבוא מוואצפ</button>
               <button onclick="toggleAIDrawer(true)" class="px-3.5 py-2 rounded-xl bg-accent hover:opacity-95 text-white text-sm font-semibold shadow-sm transition">✨ עוזר AI</button>
-              <button onclick="navigateTo('help')" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-medium">? עזרה וקוד</button>
             </div>
           </div>
 
-          <div onclick="navigateTo('whatsapp')" class="app-card cursor-pointer bg-gradient-to-l from-wa-600 to-emerald-600 text-white p-4 sm:p-5 shadow-md hover:shadow-lg transition flex items-center justify-between gap-4">
+          <div onclick="navigateTo('docs')" class="app-card cursor-pointer bg-gradient-to-l from-indigo-600 to-violet-600 text-white p-4 sm:p-5 shadow-md hover:shadow-lg transition flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
-              <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-2xl shrink-0">💬</div>
+              <div class="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center text-2xl shrink-0">📄</div>
               <div>
-                <div class="font-display font-bold text-base sm:text-lg">ייבוא שיעורי בית מוואצפ</div>
-                <div class="text-xs sm:text-sm text-green-50">הדבק הודעות מהקבוצה או העלה קובץ ייצוא (.txt) ותזכורת ההגשה תופעל אוטומטית</div>
+                <div class="font-display font-bold text-base sm:text-lg">עורך המסמכים האישי (Docs)</div>
+                <div class="text-xs sm:text-sm text-indigo-100">כתוב לעצמך סיכומים ומחשבות עם שמירה אוטומטית לפני ואחרי כל מעבר עמוד</div>
               </div>
             </div>
-            <span class="hidden sm:inline-block px-3.5 py-1.5 rounded-xl bg-white text-wa-700 text-xs font-bold shrink-0">פתח עכשיו ←</span>
+            <span class="hidden sm:inline-block px-3.5 py-1.5 rounded-xl bg-white text-indigo-700 text-xs font-bold shrink-0">פתח עכשיו ←</span>
           </div>
 
           <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
@@ -1438,7 +1451,164 @@
       openModal(`<div class="p-6 space-y-4"><h3 class="font-display font-bold text-lg">עריכת יעד יומי (בדקות)</h3><input id="g-inp" type="number" min="15" max="600" value="${state.settings.dailyGoalMinutes}" class="w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800"/><div class="flex justify-end gap-2"><button onclick="closeModal()" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm">ביטול</button><button onclick="state.settings.dailyGoalMinutes=Math.max(15,Number(document.getElementById('g-inp').value)||120); saveState(); closeModal(); renderView();" class="px-4 py-2 rounded-xl bg-accent text-white text-sm">שמור</button></div></div>`);
     }
 
-    // 7.2 WhatsApp
+    // 7.2 Docs (New feature requested)
+    function renderDocsView() {
+      if (!state.userDocs || !state.userDocs.length) {
+        state.userDocs = [{ id: uid('doc'), title: 'המסמך האישי שלי', content: '', updatedAt: getTodayISO() }];
+      }
+      if (!activeDocId || !state.userDocs.some(d => d.id === activeDocId)) {
+        activeDocId = state.userDocs[0].id;
+      }
+      const doc = state.userDocs.find(d => d.id === activeDocId) || state.userDocs[0];
+      const wordCount = doc.content.trim() ? doc.content.trim().split(/\s+/).length : 0;
+      const charCount = doc.content.length;
+
+      return `
+        <div class="view-enter space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-bold flex items-center gap-2">
+                <span>📄</span><span>מסמכים ודוקס (Docs)</span>
+              </h2>
+              <p class="text-xs text-slate-500 mt-0.5">עורך מסמכים אישי עם שמירה אוטומטית בזמן אמת ולפני/אחרי יציאה מהעמוד.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="docs-autosave-status" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-wa-50 dark:bg-wa-600/20 text-wa-700 dark:text-green-400">🟢 נשמר אוטומטית</span>
+              <button onclick="createNewDoc()" class="px-3.5 py-2 rounded-xl bg-accent text-white text-xs font-semibold shadow-xs">+ מסמך חדש</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 items-start">
+            <!-- Sidebar: Document list -->
+            <div class="app-card bg-white dark:bg-slate-900 p-4 border border-slate-200/80 dark:border-slate-800 space-y-2 lg:sticky lg:top-20">
+              <div class="font-display font-bold text-sm px-1 mb-2 text-slate-700 dark:text-slate-300">המסמכים שלי (${state.userDocs.length})</div>
+              <div class="space-y-1 max-h-[60vh] overflow-y-auto">
+                ${state.userDocs.map(d => `
+                  <div onclick="activeDocId='${d.id}'; renderView();" class="w-full text-right p-3 rounded-xl text-sm cursor-pointer transition flex items-center justify-between group ${d.id === activeDocId ? 'bg-indigo-50 dark:bg-indigo-500/20 text-accent font-semibold shadow-xs' : 'hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300'}">
+                    <span class="truncate min-w-0">${escapeHtml(d.title || 'ללא כותרת')}</span>
+                    ${state.userDocs.length > 1 ? `<button onclick="event.stopPropagation(); deleteDoc('${d.id}')" class="opacity-0 group-hover:opacity-100 text-xs text-rose-500 hover:text-rose-700 p-1">🗑️</button>` : ''}
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Main Docs Editor -->
+            <div class="lg:col-span-3 app-card bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden">
+              <!-- Toolbar -->
+              <div class="p-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button onclick="insertDocFormat('**', '**')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100" title="הדגשה">B</button>
+                  <button onclick="insertDocFormat('*', '*')" class="px-2.5 py-1 rounded-lg text-xs italic bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100" title="נטוי">I</button>
+                  <button onclick="insertDocFormat('### ', '')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100" title="כותרת">H3</button>
+                  <button onclick="insertDocFormat('- ', '')" class="px-2.5 py-1 rounded-lg text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100" title="רשימה">• רשימה</button>
+                  <button onclick="insertDocFormat('> ', '')" class="px-2.5 py-1 rounded-lg text-xs bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100" title="ציטוט">💬 ציטוט</button>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                  <span>${wordCount} מילים</span>
+                  <span>•</span>
+                  <span>${charCount} תווים</span>
+                </div>
+              </div>
+
+              <!-- Editor Body -->
+              <div class="p-4 sm:p-6 space-y-4">
+                <input type="text" id="doc-title-input" value="${escapeHtml(doc.title)}" oninput="updateActiveDocTitle(this.value)" placeholder="כותרת המסמך..." class="w-full font-display text-xl sm:text-2xl font-bold bg-transparent border-b border-slate-200 dark:border-slate-800 pb-2 focus:outline-none focus:border-accent text-slate-900 dark:text-white" />
+                <textarea id="doc-content-textarea" rows="18" oninput="handleDocInput(this.value)" placeholder="כתוב כאן את תוכן המסמך שלך... השינויים נשמרים אוטומטית בכל רגע." class="w-full bg-transparent text-sm sm:text-base leading-relaxed focus:outline-none resize-none font-sans text-slate-800 dark:text-slate-100">${escapeHtml(doc.content)}</textarea>
+              </div>
+
+              <!-- Footer info -->
+              <div class="px-6 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900 flex justify-between items-center text-xs text-slate-400">
+                <span>עודכן לאחרונה: ${escapeHtml(doc.updatedAt || getTodayISO())}</span>
+                <button onclick="saveCurrentDoc(true); showToast('המסמך נשמר בהצלחה!');" class="px-3 py-1.5 rounded-lg bg-accent text-white font-medium hover:opacity-95">שמור עכשיו</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function createNewDoc() {
+      saveCurrentDoc(false);
+      const newD = { id: uid('doc'), title: 'מסמך חדש', content: '', updatedAt: getTodayISO() };
+      state.userDocs.unshift(newD);
+      activeDocId = newD.id;
+      saveState();
+      renderView();
+      showToast('נוצר מסמך חדש');
+    }
+
+    function deleteDoc(id) {
+      if (state.userDocs.length <= 1) {
+        showToast('אי אפשר למחוק את המסמך האחרון', 'error');
+        return;
+      }
+      openConfirmModal('מחיקת מסמך', 'האם למחוק מסמך זה לצמיתות?', 'מחק', () => {
+        state.userDocs = state.userDocs.filter(d => d.id !== id);
+        if (activeDocId === id) activeDocId = state.userDocs[0].id;
+        saveState();
+        renderView();
+        showToast('המסמך נמחק');
+      });
+    }
+
+    function updateActiveDocTitle(title) {
+      const doc = state.userDocs.find(d => d.id === activeDocId);
+      if (!doc) return;
+      doc.title = title;
+      doc.updatedAt = getTodayISO();
+      triggerAutoSave();
+    }
+
+    function handleDocInput(content) {
+      const doc = state.userDocs.find(d => d.id === activeDocId);
+      if (!doc) return;
+      doc.content = content;
+      doc.updatedAt = getTodayISO();
+      triggerAutoSave();
+    }
+
+    function triggerAutoSave() {
+      const statusEl = document.getElementById('docs-autosave-status');
+      if (statusEl) {
+        statusEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300';
+        statusEl.textContent = '⏳ שומר שינויים...';
+      }
+      if (autoSaveTimer) clearTimeout(autoSaveTimer);
+      autoSaveTimer = setTimeout(() => {
+        saveCurrentDoc(false);
+        if (statusEl) {
+          statusEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-wa-50 dark:bg-wa-600/20 text-wa-700 dark:text-green-400';
+          statusEl.textContent = '🟢 נשמר אוטומטית';
+        }
+      }, 500);
+    }
+
+    function saveCurrentDoc(notify = false) {
+      saveState();
+      if (notify) {
+        const statusEl = document.getElementById('docs-autosave-status');
+        if (statusEl) {
+          statusEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-wa-50 dark:bg-wa-600/20 text-wa-700 dark:text-green-400';
+          statusEl.textContent = '🟢 נשמר אוטומטית';
+        }
+      }
+    }
+
+    function insertDocFormat(prefix, suffix) {
+      const ta = document.getElementById('doc-content-textarea');
+      if (!ta) return;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const val = ta.value;
+      const sel = val.substring(start, end);
+      ta.value = val.substring(0, start) + prefix + sel + suffix + val.substring(end);
+      ta.selectionStart = start + prefix.length;
+      ta.selectionEnd = end + prefix.length;
+      ta.focus();
+      handleDocInput(ta.value);
+    }
+
+    // 7.3 WhatsApp
     let waTab = 'paste', waGuideOS = 'android', waRawText = '', waExtracted = [], waLoading = false;
     function renderWhatsAppView() {
       return `
@@ -1539,7 +1709,7 @@
       waExtracted = []; saveState(); renderView(); showToast(`נוספו ${chosen.length} פריטים!`);
     }
 
-    // 7.3 Timetable
+    // 7.4 Timetable
     let ttMobileDay = new Date().getDay() <= 5 ? new Date().getDay() : 0;
     function renderTimetableView() {
       return `
@@ -1589,7 +1759,7 @@
       r.readAsDataURL(f);
     }
 
-    // 7.4 Tasks
+    // 7.5 Tasks
     let taskFilter = 'all';
     function renderTasksView() {
       let list = [...state.tasks];
@@ -1626,7 +1796,7 @@
       saveState(); closeModal(); renderView(); showToast('המשימה נוספה!');
     }
 
-    // 7.5 Pomodoro
+    // 7.6 Pomodoro
     function renderPomodoroView() {
       const c = 2 * Math.PI * 106;
       const offset = c * (1 - (timer.total > 0 ? timer.remaining / timer.total : 0));
@@ -1661,7 +1831,7 @@
       `;
     }
 
-    // 7.6 Flashcards
+    // 7.7 Flashcards
     let fcDeckIdx = 0, fcCardIdx = 0, fcFlipped = false;
     function renderFlashcardsView() {
       const deck = state.decks[fcDeckIdx] || { id: 'empty', title: 'חפיסה חדשה', cards: [] };
@@ -1704,7 +1874,7 @@
       saveState(); closeModal(); renderView(); showToast('הכרטיסייה נוספה!');
     }
 
-    // 7.7 Notes
+    // 7.8 Notes
     let activeNoteIdx = 0;
     function renderNotesView() {
       const n = state.notes[activeNoteIdx];
@@ -1721,7 +1891,7 @@
       `;
     }
 
-    // 7.8 Exams
+    // 7.9 Exams
     function renderExamsView() {
       const list = [...state.exams].sort((a,b)=>a.date.localeCompare(b.date));
       return `
@@ -1742,12 +1912,12 @@
       saveState(); closeModal(); renderView(); showToast('המבחן נוסף!');
     }
 
-    // 7.9 Help, Guide & Full Source Code
+    // 7.10 Help, Guide & Full Source Code
     let helpQuery = '';
     function renderHelpView() {
       const sections = [
+        { title: 'עמוד המסמכים החדש (Docs)', body: 'בעמוד המסמכים ניתן לכתוב לעצמך כל טקסט שתרצה (בדומה ל-Google Docs). הטקסט נשמר אוטומטית בזמן ההקלדה, וכן מבוצעת שמירה אוטומטית מיד לפני ואחרי כל מעבר לעמוד אחר באפליקציה.' },
         { title: 'חיבור Gemini API (תמיכה ב-AIza וגם AQ.)', body: 'פתח את עוזר ה-AI ולחץ על סמל גלגל השיניים. הדבק כל מפתח Gemini API שהנפקת מ-Google AI Studio (המערכת תומכת גם ב-AIza וגם בפורמטים חדשים כמו AQ.), ולחץ על "שמור ובדוק חיבור AI". המערכת מגלה את המודלים הזמינים אוטומטית ומציגה אבחון ברור בעברית.' },
-        { title: 'למה לפעמים כתוב חסימת רשת / Sandbox?', body: 'אם אתה פותח את האתר בתוך חלון Preview סגור, ייתכן שהדפדפן חוסם בקשות החוצה ל-Google. במקרה כזה לחץ על "הורד קובץ memokad-index.html" למטה ופתח אותו ישירות ב-Chrome או Edge.' },
         { title: 'חיבור לוואצפ וייבוא שיעורי בית', body: 'ממוקד עובד בפרטיות מלאה בדפדפן: הדבק הודעות מהקבוצה או העלה קובץ ייצוא (.txt) ללא מדיה. הזיהוי האופליין פועל גם ללא API.' },
         { title: 'מערכת שעות ותזכורות', body: 'הוסף שיעורים ידנית או העלה תמונת מערכת (כשמחובר ל-Gemini). האתר יתריע עם באנר וצליל לפני תחילת השיעור.' }
       ].filter(s => !helpQuery || s.title.includes(helpQuery) || s.body.includes(helpQuery));
@@ -1779,7 +1949,7 @@
       `;
     }
 
-    // 7.10 Settings & Backup
+    // 7.11 Settings & Backup
     function renderSettingsView() {
       return `
         <div class="view-enter max-w-3xl space-y-5">
